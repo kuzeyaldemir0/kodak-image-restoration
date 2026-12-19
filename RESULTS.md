@@ -2,8 +2,6 @@
 
 Experiments 1–13 report mean no-reference scores across all 24 images. Lower BRISQUE, NIQE and PIQE scores are better. The final table includes all seven metrics for Experiment 13.
 
-The numbers group related trials. The original log lists the Gaussian trials in the order σ = 0.5, 0.4, 0.3, 0.6. The numbering below places σ = 0.4 last because it was the baseline for Experiments 8–12.
-
 ## Experiment 1:
 
 Degraded: BRISQUE = 43.27, NIQE = 14.66, PIQE = 66.94
