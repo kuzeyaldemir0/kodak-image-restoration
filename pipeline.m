@@ -1,5 +1,5 @@
 image_count = 24;
-display_index = 1;
+display_index = 23;
 enhanced_images = cell(image_count, 1);
 
 degraded_metrics = zeros(image_count, 3);
@@ -17,13 +17,13 @@ for i = 1:image_count
     median_metrics(i, :) = [brisque(uint8(median_3x3)), ...
         niqe(uint8(median_3x3)), piqe(uint8(median_3x3))];
     
-    gaussian = imgaussfilt(median_3x3, 0.5, 'FilterSize', 3, 'Padding', 'symmetric');
+    gaussian = imgaussfilt(median_3x3, 1.7, 'Padding', 'symmetric');
     gaussian_metrics(i, :) = [brisque(uint8(gaussian)), ...
         niqe(uint8(gaussian)), piqe(uint8(gaussian))];
 
     kernel = [0 1 0; 1 -4 1; 0 1 0];
     laplacian = imfilter(gaussian, kernel, 'symmetric');
-    sharpened = uint8(gaussian - 0.1 * laplacian);
+    sharpened = uint8(gaussian - 1.0 * laplacian);
     enhanced_images{i} = sharpened;
     sharpened_metrics(i, :) = [brisque(sharpened), ...
         niqe(sharpened), piqe(sharpened)];

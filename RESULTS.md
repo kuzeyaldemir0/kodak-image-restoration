@@ -1,6 +1,6 @@
 # Kodak restoration results for 24 images
 
-Experiments 1–13 report mean no-reference scores across all 24 images. Lower BRISQUE, NIQE and PIQE scores are better. The final table includes all seven metrics for Experiment 13.
+Experiments 1–20 report mean no-reference scores across all 24 images. Lower BRISQUE, NIQE and PIQE scores are better. The final table includes all seven metrics for Experiment 20, our final pipeline.
 
 ## Experiment 1:
 
@@ -120,34 +120,115 @@ Gaussian (symmetric padding with 3x3 filter, sigma=0.5): BRISQUE = 28.07, NIQE =
 
 Laplacian sharpening (0.1 strength, symmetric padding): BRISQUE = 24.82, NIQE = 3.46, PIQE = 12.71
 
-## Experiment 13 evaluation
+Experiments 14–20 were decided based on my visual preference rather than optimizing the no-reference metrics like I did with earlier experiments.
 
-The median filter produced the largest reduction in all three no-reference scores.
+## Experiment 14:
 
-| Image       | PSNR (dB) ↑ |   MSE ↓ |  SSIM ↑ | MS-SSIM ↑ | BRISQUE ↓ | NIQE ↓ | PIQE ↓ |
-| ----------- | ----------: | ------: | ------: | --------: | --------: | -----: | -----: |
-| kodim01     |     21.3741 | 473.887 | 0.38227 |   0.78868 |    26.572 |  3.563 | 11.992 |
-| kodim02     |     25.6851 | 175.620 | 0.42116 |   0.71586 |    32.462 |  4.410 | 12.703 |
-| kodim03     |     25.8515 | 169.016 | 0.46079 |   0.76214 |    26.501 |  3.621 | 12.045 |
-| kodim04     |     25.5196 | 182.442 | 0.46420 |   0.77855 |    22.648 |  3.265 | 10.969 |
-| kodim05     |     21.1588 | 497.966 | 0.46639 |   0.83944 |    25.677 |  3.297 | 10.256 |
-| kodim06     |     22.7108 | 348.334 | 0.40227 |   0.75498 |    29.756 |  3.770 | 12.854 |
-| kodim07     |     24.8790 | 211.438 | 0.52944 |   0.81997 |    19.950 |  3.145 | 11.344 |
-| kodim08     |     19.3225 | 760.038 | 0.43433 |   0.83196 |    32.604 |  3.227 | 16.596 |
-| kodim09     |     24.7258 | 219.029 | 0.46657 |   0.76553 |    25.887 |  3.786 | 12.357 |
-| kodim10     |     24.9029 | 210.274 | 0.47400 |   0.78279 |    23.699 |  3.294 | 11.561 |
-| kodim11     |     23.6132 | 282.981 | 0.42884 |   0.77736 |    21.811 |  3.200 | 11.438 |
-| kodim12     |     25.3195 | 191.041 | 0.45446 |   0.74838 |    27.308 |  3.454 | 14.029 |
-| kodim13     |     20.1347 | 630.390 | 0.37342 |   0.79571 |    20.842 |  3.481 | 11.593 |
-| kodim14     |     23.2723 | 306.092 | 0.45279 |   0.81605 |    13.403 |  3.344 |  9.888 |
-| kodim15     |     24.8954 | 210.638 | 0.46723 |   0.77847 |    25.460 |  3.504 | 13.194 |
-| kodim16     |     24.9428 | 208.352 | 0.41417 |   0.74404 |    31.916 |  3.702 |  9.959 |
-| kodim17     |     25.0723 | 202.232 | 0.49863 |   0.81627 |    20.535 |  3.302 | 10.410 |
-| kodim18     |     22.8477 | 337.531 | 0.43884 |   0.79397 |    23.213 |  3.649 | 11.045 |
-| kodim19     |     22.6876 | 350.204 | 0.42718 |   0.75892 |    28.095 |  3.373 | 13.484 |
-| kodim20     |     24.7960 | 215.516 | 0.54602 |   0.81657 |    26.261 |  2.899 | 28.122 |
-| kodim21     |     23.0609 | 321.361 | 0.44342 |   0.76862 |    19.786 |  3.274 | 11.980 |
-| kodim22     |     24.3870 | 236.798 | 0.43509 |   0.77236 |    29.568 |  3.674 | 11.762 |
-| kodim23     |     25.7900 | 171.429 | 0.48640 |   0.77499 |    24.186 |  3.316 | 12.608 |
-| kodim24     |     22.2524 | 387.111 | 0.44608 |   0.81021 |    17.430 |  3.486 | 12.921 |
-| **Average** |     23.7167 | 304.155 | 0.45058 |   0.78383 |    24.815 |  3.460 | 12.713 |
+Degraded: BRISQUE = 43.27, NIQE = 14.66, PIQE = 66.94
+
+Median 3x3: BRISQUE = 23.25, NIQE = 4.32, PIQE = 15.02
+
+Gaussian (sigma=1): BRISQUE = 44.71, NIQE = 5.76, PIQE = 45.35
+
+Laplacian sharpening (1 strength): BRISQUE = 41.77, NIQE = 6.83, PIQE = 17.09
+
+Observation: The image is sharp, but there is still noise, so we increased sigma.
+
+## Experiment 15:
+
+Degraded: BRISQUE = 43.27, NIQE = 14.66, PIQE = 66.94
+
+Median 3x3: BRISQUE = 23.25, NIQE = 4.32, PIQE = 15.02
+
+Gaussian (sigma=1.5): BRISQUE = 52.83, NIQE = 5.95, PIQE = 69.47
+
+Laplacian sharpening (1 strength): BRISQUE = 45.78, NIQE = 6.52, PIQE = 52.63
+
+Observation: The noise is not fully removed, and sharpening brings a little of it back, so we increased the smoothing further.
+
+## Experiment 16:
+
+Degraded: BRISQUE = 43.27, NIQE = 14.66, PIQE = 66.94
+
+Median 3x3: BRISQUE = 23.25, NIQE = 4.32, PIQE = 15.02
+
+Gaussian (sigma=2): BRISQUE = 57.19, NIQE = 6.52, PIQE = 87.75
+
+Laplacian sharpening (1 strength): BRISQUE = 54.48, NIQE = 6.34, PIQE = 74.23
+
+Observation: There is less noise, but the image lost sharpness compared with the earlier experiments.
+
+## Experiment 17:
+
+Degraded: BRISQUE = 43.27, NIQE = 14.66, PIQE = 66.94
+
+Median 3x3: BRISQUE = 23.25, NIQE = 4.32, PIQE = 15.02
+
+Gaussian (sigma=3) + Laplacian sharpening (1 strength): BRISQUE = 55.89, NIQE = 7.19, PIQE = 95.25
+
+Observation: The Gaussian stage removed much more noise, but the image is blurry, so we increased the sharpening.
+
+## Experiment 18:
+
+Degraded: BRISQUE = 43.27, NIQE = 14.66, PIQE = 66.94
+
+Median 3x3: BRISQUE = 23.25, NIQE = 4.32, PIQE = 15.02
+
+Gaussian (sigma=3) + Laplacian sharpening (1.5 strength): BRISQUE = 56.30, NIQE = 7.13, PIQE = 93.27
+
+Observation: The image is still too blurry, so we increased the sharpening again.
+
+## Experiment 19:
+
+Degraded: BRISQUE = 43.27, NIQE = 14.66, PIQE = 66.94
+
+Median 3x3: BRISQUE = 23.25, NIQE = 4.32, PIQE = 15.02
+
+Gaussian (sigma=3) + Laplacian sharpening (2 strength): BRISQUE = 56.70, NIQE = 7.06, PIQE = 93.54
+
+Observation: The smoothing is too strong for sharpening to bring the edges back, so we stopped increasing sigma.
+
+## Experiment 20:
+
+Degraded: BRISQUE = 43.27, NIQE = 14.66, PIQE = 66.94
+
+Median 3x3: BRISQUE = 23.25, NIQE = 4.32, PIQE = 15.02
+
+Gaussian (sigma=1.7) + Laplacian sharpening (1 strength): BRISQUE = 49.61, NIQE = 6.24, PIQE = 65.94
+
+Observation: This is a trade-off: we either have too much blur or some leftover noise. Based on our visual judgment, we decided to use these settings.
+
+## Final results (Experiment 20)
+
+We chose sigma 1.7 and Laplacian strength 1 based on visual preference,, using only the degraded images. We then ran the evaluation against the clean images.
+
+Final pipeline: median 3x3, Gaussian (sigma=1.7, no fixed filter size), Laplacian sharpening (1 strength), all with symmetric padding.
+
+| Image            | PSNR (dB) ↑ |    MSE ↓ |  SSIM ↑ | MS-SSIM ↑ | BRISQUE ↓ | NIQE ↓ | PIQE ↓ |
+| ---------------- | ----------: | -------: | ------: | --------: | --------: | -----: | -----: |
+| kodim01          |     21.6860 |  441.044 | 0.43697 |   0.79754 |    48.721 |  6.804 | 73.268 |
+| kodim02          |     27.5877 |  113.320 | 0.62216 |   0.79485 |    46.398 |  6.934 | 58.383 |
+| kodim03          |     27.7345 |  109.553 | 0.68570 |   0.83859 |    48.862 |  6.263 | 63.632 |
+| kodim04          |     27.1493 |  125.356 | 0.64961 |   0.83964 |    50.477 |  5.962 | 62.058 |
+| kodim05          |     21.2692 |  485.464 | 0.52158 |   0.84567 |    52.426 |  6.254 | 73.793 |
+| kodim06          |     23.3022 |  303.993 | 0.51587 |   0.79453 |    46.978 |  6.408 | 64.256 |
+| kodim07          |     25.8695 |  168.317 | 0.70132 |   0.86244 |    49.483 |  5.947 | 69.253 |
+| kodim08          |     19.3126 |  761.758 | 0.48051 |   0.83717 |    50.518 |  6.087 | 76.588 |
+| kodim09          |     25.7961 |  171.188 | 0.66883 |   0.83423 |    47.806 |  6.554 | 63.645 |
+| kodim10          |     26.1394 |  158.177 | 0.66489 |   0.84407 |    50.198 |  6.026 | 63.288 |
+| kodim11          |     24.4293 |  234.506 | 0.56798 |   0.82495 |    50.234 |  6.045 | 64.201 |
+| kodim12          |     26.7317 |  138.009 | 0.65578 |   0.82215 |    47.237 |  6.239 | 60.800 |
+| kodim13          |     20.2672 |  611.450 | 0.39951 |   0.79764 |    52.248 |  6.211 | 72.597 |
+| kodim14          |     23.9274 |  263.233 | 0.55204 |   0.84381 |    52.173 |  6.056 | 70.992 |
+| kodim15          |     26.0745 |  160.559 | 0.66610 |   0.84672 |    49.108 |  5.827 | 60.295 |
+| kodim16          |     26.4663 |  146.706 | 0.58601 |   0.80857 |    48.884 |  6.213 | 62.078 |
+| kodim17          |     26.3641 |  150.199 | 0.67759 |   0.86765 |    51.688 |  6.013 | 66.509 |
+| kodim18          |     23.4007 |  297.174 | 0.54377 |   0.82412 |    51.052 |  6.671 | 68.075 |
+| kodim19          |     23.1980 |  311.375 | 0.57838 |   0.81108 |    47.966 |  6.311 | 63.410 |
+| kodim20          |     25.4951 |  183.470 | 0.71912 |   0.87319 |    47.138 |  5.811 | 63.394 |
+| kodim21          |     23.7046 |  277.091 | 0.60405 |   0.82542 |    49.747 |  6.255 | 64.579 |
+| kodim22          |     25.5060 |  183.013 | 0.58363 |   0.82294 |    49.835 |  6.550 | 66.009 |
+| kodim23          |     27.5001 |  115.631 | 0.73152 |   0.85478 |    49.321 |  6.018 | 60.245 |
+| kodim24          |     22.7257 |  347.144 | 0.55952 |   0.84073 |    52.034 |  6.183 | 71.169 |
+| **Average**      |     24.6516 |  260.739 | 0.59885 |   0.83135 |    49.605 |  6.235 | 65.938 |
+| Degraded average |      17.384 | 1195.641 |   0.143 |     0.637 |    43.272 | 14.664 | 66.943 |
